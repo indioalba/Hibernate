@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <!-- Conexión -->
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/instituto</property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">root</property>
+
+        <!-- Qué hacer con el esquema al arrancar -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Ver el SQL generado (muy útil para aprender y depurar) -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Clases anotadas que forman parte del modelo -->
+        <mapping class="org.example.data.model.Curso"/>
+        <mapping class="org.example.data.model.Alumno"/>
+
+    </session-factory>
+</hibernate-configuration>
