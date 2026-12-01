@@ -9,5 +9,12 @@ public class Direccion {
     private String ciudad;
     @Column(name = "codigo_postal", length = 5)
     private String codigoPostal;
-    // constructor vacío, getters y setters...
+
+    protected Direccion(){}
+
+    public Direccion(String calle, String ciudad, String codigoPostal) {
+        this.calle = calle;
+        this.ciudad = ciudad;
+        this.codigoPostal = codigoPostal;
+    }
 }

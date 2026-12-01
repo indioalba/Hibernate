@@ -1,6 +1,8 @@
 package org.example.data.model;
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity                                   // es una entidad persistente
 @Table(name = "alumnos")                  // tabla (por defecto, el nombre de la clase)
@@ -35,8 +37,32 @@ public class Alumno {
     @JoinColumn(name = "curso_id")        // clave foránea
     private Curso curso;
 
-    protected Alumno() {}
-    public Alumno(String nombre, String email) { this.nombre = nombre; this.email = email; }
 
+
+
+/*
+    // En Alumno (lado inverso):
+    @ManyToMany(mappedBy = "alumnos")
+    private Set<Asignatura> asignaturas = new HashSet<>();
+*/
+    protected Alumno() {}
+
+    public Curso getCurso() {
+        return curso;
+    }
+
+    public void setCurso(Curso curso) {
+        this.curso = curso;
+    }
+
+    public Alumno(String nombre, String email, Double notaMedia, LocalDate fechaAlta, Modalidad modalidad, Direccion direccion, boolean seleccionado) {
+        this.nombre = nombre;
+        this.email = email;
+        this.notaMedia = notaMedia;
+        this.fechaAlta = fechaAlta;
+        this.modalidad = modalidad;
+        this.direccion = direccion;
+        this.seleccionado = seleccionado;
+    }
 }
 

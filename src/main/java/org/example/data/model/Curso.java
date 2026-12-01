@@ -15,22 +15,30 @@ import java.util.List;
 @Entity
 @Table(name = "cursos")
 public class Curso {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false, unique = true, length = 10)
+    private String nombre;  // "1DAM", "2DAM"...
 
     // Lado inverso: la clave foránea está en Alumno.curso
     @OneToMany(mappedBy = "curso", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Alumno> alumnos = new ArrayList<>();
 
-    private String nombre;                                   // "1DAM", "2DAM"...
+    public void addAlumno(Alumno a) { alumnos.add(a); a.setCurso(this); }
+    public void removeAlumno(Alumno a) { alumnos.remove(a); a.setCurso(null); }
 
-    protected Curso() {
-    }
+    protected Curso() {}
+
     public Curso(String nombre) {
         this.nombre = nombre;
+    }
+
+    public Curso(String nombre, List<Alumno> alumnos) {
+        this.nombre = nombre;
+        this.alumnos = alumnos;
     }
 
     public Long getId() {
