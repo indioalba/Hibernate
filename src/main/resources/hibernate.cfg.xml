@@ -10,7 +10,7 @@
         <property name="hibernate.connection.password">root</property>
 
         <!-- Qué hacer con el esquema al arrancar -->
-        <property name="hibernate.hbm2ddl.auto">update</property>
+        <property name="hibernate.hbm2ddl.auto">create</property>
 
         <!-- Ver el SQL generado (muy útil para aprender y depurar) -->
         <property name="hibernate.show_sql">true</property>
@@ -19,6 +19,7 @@
         <!-- Clases anotadas que forman parte del modelo -->
         <mapping class="org.example.data.model.Curso"/>
         <mapping class="org.example.data.model.Alumno"/>
+        <mapping class="org.example.data.model.Asignatura"/>
 
     </session-factory>
 </hibernate-configuration>
