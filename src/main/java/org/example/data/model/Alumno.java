@@ -37,11 +37,9 @@ public class Alumno {
     @JoinColumn(name = "curso_id")        // clave foránea
     private Curso curso;
 
-/*
     // En Alumno (lado inverso):
     @ManyToMany(mappedBy = "alumnos")
     private Set<Asignatura> asignaturas = new HashSet<>();
-*/
 
     protected Alumno() {}
 
@@ -53,6 +51,14 @@ public class Alumno {
         this.modalidad = modalidad;
         this.direccion = direccion;
         this.seleccionado = seleccionado;
+    }
+
+    public Set<Asignatura> getAsignaturas() {
+        return asignaturas;
+    }
+
+    public void setAsignaturas(Set<Asignatura> asignaturas) {
+        this.asignaturas = asignaturas;
     }
 
     public Curso getCurso() {
