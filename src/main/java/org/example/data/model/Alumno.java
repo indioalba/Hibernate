@@ -37,15 +37,23 @@ public class Alumno {
     @JoinColumn(name = "curso_id")        // clave foránea
     private Curso curso;
 
-
-
-
 /*
     // En Alumno (lado inverso):
     @ManyToMany(mappedBy = "alumnos")
     private Set<Asignatura> asignaturas = new HashSet<>();
 */
+
     protected Alumno() {}
+
+    public Alumno(String nombre, String email, Double notaMedia, LocalDate fechaAlta, Modalidad modalidad, Direccion direccion, boolean seleccionado) {
+        this.nombre = nombre;
+        this.email = email;
+        this.notaMedia = notaMedia;
+        this.fechaAlta = fechaAlta;
+        this.modalidad = modalidad;
+        this.direccion = direccion;
+        this.seleccionado = seleccionado;
+    }
 
     public Curso getCurso() {
         return curso;
@@ -55,13 +63,67 @@ public class Alumno {
         this.curso = curso;
     }
 
-    public Alumno(String nombre, String email, Double notaMedia, LocalDate fechaAlta, Modalidad modalidad, Direccion direccion, boolean seleccionado) {
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
         this.nombre = nombre;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
         this.email = email;
+    }
+
+    public Double getNotaMedia() {
+        return notaMedia;
+    }
+
+    public void setNotaMedia(Double notaMedia) {
         this.notaMedia = notaMedia;
+    }
+
+    public LocalDate getFechaAlta() {
+        return fechaAlta;
+    }
+
+    public void setFechaAlta(LocalDate fechaAlta) {
         this.fechaAlta = fechaAlta;
+    }
+
+    public Modalidad getModalidad() {
+        return modalidad;
+    }
+
+    public void setModalidad(Modalidad modalidad) {
         this.modalidad = modalidad;
+    }
+
+    public Direccion getDireccion() {
+        return direccion;
+    }
+
+    public void setDireccion(Direccion direccion) {
         this.direccion = direccion;
+    }
+
+    public boolean isSeleccionado() {
+        return seleccionado;
+    }
+
+    public void setSeleccionado(boolean seleccionado) {
         this.seleccionado = seleccionado;
     }
 }
