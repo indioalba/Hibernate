@@ -8,8 +8,6 @@ import org.example.data.model.*;
 
 import java.time.LocalDate;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     static void main() throws InterruptedException {
         CursoDAO cursoDAO = new CursoDAOImpl();
@@ -27,8 +25,29 @@ public class Main {
                 true
                 );
 
+
+        Alumno alumno2 = new Alumno("Ana",
+                "Ana@email.com",
+                5.6,
+                LocalDate.now(),
+                Modalidad.PRESENCIAL,
+                new Direccion("c/ islas filipinas", "Madrid", "28028"),
+                true
+        );
+
+        Alumno alumno3 = new Alumno("Rosa",
+                "rosa@email.com",
+                9.0,
+                LocalDate.now(),
+                Modalidad.PRESENCIAL,
+                new Direccion("c/ islas filipinas", "Madrid", "28028"),
+                true
+        );
+
         Curso curso =  new Curso("DAM3");
         curso.addAlumno(alumno);
+        curso.addAlumno(alumno2);
+        curso.addAlumno(alumno3);
 
         Boolean isSuccess = cursoDAO.persistCurso(curso);
 
