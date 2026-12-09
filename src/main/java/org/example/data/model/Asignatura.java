@@ -17,9 +17,9 @@ public class Asignatura {
         this.nombre = nombre;
     }
     // Tabla intermedia matriculas(alumno_id, asignatura_id) generada por Hibernate
-    // Si quisieramos que alumno se persistiera cuando se persiste asignatura,
-    // debemos añadir CascadeType al  ManyToMany annotation
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    // Si quisieramos que alumno se actualizase cuando se persiste asignatura,
+    // debemos añadir CascadeType al  ManyToMany annotation. Merge
+    @ManyToMany(cascade = {CascadeType.MERGE})
     @JoinTable(name = "matriculas",
             joinColumns = @JoinColumn(name = "asignatura_id"),
             inverseJoinColumns = @JoinColumn(name = "alumno_id"))
