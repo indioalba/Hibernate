@@ -1,6 +1,6 @@
 package org.example.data.dao;
 
-import org.example.data.model.Curso;
+import org.example.domain.model.Curso;
 
 public interface CursoDAO {
     Long guardar(Curso curso);

@@ -1,4 +1,4 @@
-package org.example.data.model;
+package org.example.domain.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;

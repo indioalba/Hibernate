@@ -1,6 +1,6 @@
 package org.example.data.dao;
 
-import org.example.data.model.Matricula;
+import org.example.domain.model.Matricula;
 
 import java.util.List;
 

@@ -1,15 +1,15 @@
-package org.example.data.model;
+package org.example.domain.model;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
-@Entity                                   // es una entidad persistente
-@Table(name = "alumnos")                  // tabla (por defecto, el nombre de la clase)
+@Entity
+@Table(name = "alumnos")
 public class Alumno {
 
-    @Id                                    // clave primaria
-    @GeneratedValue(strategy = GenerationType.IDENTITY)   // AUTO_INCREMENT
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false, length = 60)
@@ -22,19 +22,19 @@ public class Alumno {
     private Double notaMedia;
 
     @Column(name = "fecha_alta")
-    private LocalDate fechaAlta = LocalDate.now();         // java.time se mapea solo
+    private LocalDate fechaAlta = LocalDate.now();
 
-    @Enumerated(EnumType.STRING)          // guarda "PRESENCIAL" en lugar de 0
+    @Enumerated(EnumType.STRING)
     private Modalidad modalidad = Modalidad.PRESENCIAL;
 
-    @Embedded                             // sus campos van en columnas de esta tabla
+    @Embedded
     private Direccion direccion;
 
-    @Transient                            // no se guarda
+    @Transient
     private boolean seleccionado;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "curso_id")        // clave foránea
+    @JoinColumn(name = "curso_id")
     private Curso curso;
 
     @OneToMany(mappedBy = "alumno")

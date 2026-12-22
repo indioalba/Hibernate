@@ -1,9 +1,9 @@
 package org.example.data.dao;
 
 import org.example.data.HibernateUtil;
-import org.example.data.model.Alumno;
-import org.example.data.model.Asignatura;
-import org.example.data.model.Matricula;
+import org.example.domain.model.Alumno;
+import org.example.domain.model.Asignatura;
+import org.example.domain.model.Matricula;
 
 import java.util.List;
 

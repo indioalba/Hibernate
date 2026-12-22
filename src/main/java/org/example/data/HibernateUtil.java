@@ -11,7 +11,7 @@ public final class HibernateUtil {
 
     private static SessionFactory crear() {
         try {
-            return new Configuration().configure().buildSessionFactory();   // lee hibernate.cfg.xml
+            return new Configuration().configure().buildSessionFactory();
         } catch (Throwable e) {
             System.err.println("Error al iniciar Hibernate: " + e.getMessage());
             throw new ExceptionInInitializerError(e);

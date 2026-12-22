@@ -7,11 +7,11 @@ import jakarta.persistence.criteria.JoinType;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import org.example.data.HibernateUtil;
-import org.example.data.model.Alumno;
-import org.example.data.model.Asignatura;
-import org.example.data.model.Curso;
-import org.example.data.model.Matricula;
-import org.example.data.model.Modalidad;
+import org.example.domain.model.Alumno;
+import org.example.domain.model.Asignatura;
+import org.example.domain.model.Curso;
+import org.example.domain.model.Matricula;
+import org.example.domain.model.Modalidad;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -596,7 +596,7 @@ public class ConsultasDAOImpl implements ConsultasDAO {
 
     @Override
     public List<Alumno> obtenerAlumnosConTodasEvaluadasAprobadas(BigDecimal notaAprobado) {
-        // Exige al menos una matrícula evaluada para evitar verdades vacías (alumnos sin ninguna nota).
+        // Exige al menos una matrícula evaluada para evitar verdades vacías.
         return listar(
                 "SELECT a FROM Alumno a " +
                         "WHERE EXISTS (SELECT 1 FROM Matricula m1 WHERE m1.alumno = a AND m1.nota IS NOT NULL) " +

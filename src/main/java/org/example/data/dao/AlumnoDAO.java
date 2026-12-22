@@ -1,6 +1,6 @@
 package org.example.data.dao;
 
-import org.example.data.model.Alumno;
+import org.example.domain.model.Alumno;
 
 import java.util.List;
 import java.util.Optional;

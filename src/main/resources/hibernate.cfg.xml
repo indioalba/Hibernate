@@ -17,10 +17,10 @@
         <property name="hibernate.format_sql">true</property>
 
         <!-- Clases anotadas que forman parte del modelo -->
-        <mapping class="org.example.data.model.Curso"/>
-        <mapping class="org.example.data.model.Alumno"/>
-        <mapping class="org.example.data.model.Asignatura"/>
-        <mapping class="org.example.data.model.Matricula"/>
+        <mapping class="org.example.domain.model.Curso"/>
+        <mapping class="org.example.domain.model.Alumno"/>
+        <mapping class="org.example.domain.model.Asignatura"/>
+        <mapping class="org.example.domain.model.Matricula"/>
 
     </session-factory>
 </hibernate-configuration>

@@ -1,4 +1,4 @@
-package org.example.data.model;
+package org.example.domain.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -21,9 +21,8 @@ public class Curso {
     private Long id;
 
     @Column(nullable = false, unique = true, length = 10)
-    private String nombre;  // "1DAM", "2DAM"...
+    private String nombre;
 
-    // Lado inverso: la clave foránea está en Alumno.curso
     @OneToMany(mappedBy = "curso", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Alumno> alumnos = new ArrayList<>();
 
