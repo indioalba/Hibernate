@@ -37,9 +37,8 @@ public class Alumno {
     @JoinColumn(name = "curso_id")        // clave foránea
     private Curso curso;
 
-    // En Alumno (lado inverso):
-    @ManyToMany(mappedBy = "alumnos")
-    private Set<Asignatura> asignaturas = new HashSet<>();
+    @OneToMany(mappedBy = "alumno")
+    private Set<Matricula> matriculas = new HashSet<>();
 
     protected Alumno() {}
 
@@ -53,12 +52,12 @@ public class Alumno {
         this.seleccionado = seleccionado;
     }
 
-    public Set<Asignatura> getAsignaturas() {
-        return asignaturas;
+    public Set<Matricula> getMatriculas() {
+        return matriculas;
     }
 
-    public void setAsignaturas(Set<Asignatura> asignaturas) {
-        this.asignaturas = asignaturas;
+    public void setMatriculas(Set<Matricula> matriculas) {
+        this.matriculas = matriculas;
     }
 
     public Curso getCurso() {
@@ -131,6 +130,15 @@ public class Alumno {
 
     public void setSeleccionado(boolean seleccionado) {
         this.seleccionado = seleccionado;
+    }
+
+    @Override
+    public String toString() {
+        return "Alumno{id=" + id
+                + ", nombre='" + nombre + "'"
+                + ", email='" + email + "'"
+                + ", notaMedia=" + notaMedia
+                + ", modalidad=" + modalidad + "}";
     }
 }
 
