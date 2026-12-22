@@ -6,24 +6,36 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
+@Table(name = "asignaturas")
 public class Asignatura {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false, unique = true, length = 80)
     private String nombre;
 
-    public Asignatura(String nombre){
-        this.nombre = nombre;
+    @Column(name = "plazas_libres", nullable = false)
+    private int plazasLibres;
+
+    @OneToMany(mappedBy = "asignatura")
+    private Set<Matricula> matriculas = new HashSet<>();
+
+    @Version
+    private Long version;
+
+    protected Asignatura() {
     }
-    // Tabla intermedia matriculas(alumno_id, asignatura_id) generada por Hibernate
-    // Si quisieramos que alumno se actualizase cuando se persiste asignatura,
-    // debemos añadir CascadeType al  ManyToMany annotation. Merge
-    @ManyToMany(cascade = {CascadeType.MERGE})
-    @JoinTable(name = "matriculas",
-            joinColumns = @JoinColumn(name = "asignatura_id"),
-            inverseJoinColumns = @JoinColumn(name = "alumno_id"))
-    private Set<Alumno> alumnos = new HashSet<>();
+
+    public Asignatura(String nombre) {
+        this(nombre, 0);
+    }
+
+    public Asignatura(String nombre, int plazasLibres) {
+        this.nombre = nombre;
+        this.plazasLibres = plazasLibres;
+    }
 
     public Long getId() {
         return id;
@@ -37,14 +49,29 @@ public class Asignatura {
         this.nombre = nombre;
     }
 
-    public void removeAlumno(Alumno alumno) {
-        this.alumnos.remove(alumno);
-        alumno.getAsignaturas().remove(this);
+    public int getPlazasLibres() {
+        return plazasLibres;
     }
 
-    public void addAlumno(Alumno alumno) {
-        this.alumnos.add(alumno);
-        alumno.getAsignaturas().add(this);
+    public void setPlazasLibres(int plazasLibres) {
+        this.plazasLibres = plazasLibres;
+    }
+
+    public Set<Matricula> getMatriculas() {
+        return matriculas;
+    }
+
+    public void setMatriculas(Set<Matricula> matriculas) {
+        this.matriculas = matriculas;
+    }
+
+    public Long getVersion() {
+        return version;
+    }
+
+    @Override
+    public String toString() {
+        return "Asignatura{id=" + id + ", nombre='" + nombre + "', plazasLibres=" + plazasLibres + "}";
     }
 }
 

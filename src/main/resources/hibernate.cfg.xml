@@ -20,6 +20,7 @@
         <mapping class="org.example.data.model.Curso"/>
         <mapping class="org.example.data.model.Alumno"/>
         <mapping class="org.example.data.model.Asignatura"/>
+        <mapping class="org.example.data.model.Matricula"/>
 
     </session-factory>
 </hibernate-configuration>

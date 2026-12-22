@@ -54,8 +54,7 @@ public class CursoDAOImpl implements CursoDAO {
             var tx = session.beginTransaction();
             try {
                 session.persist(curso);
-                //tx.commit();
-                session.detach(curso);
+                tx.commit();
                 return true;
             } catch (RuntimeException e) {
                 tx.rollback();
